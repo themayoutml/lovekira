@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для Киры ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marck+Script&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --rose: #f0a8c4;
+      --rose-deep: #d4689a;
+      --rose-light: #ffd6e8;
+      --blush: #fce4ec;
+      --wine: #5c1a3e;
+      --wine-soft: #8b3a6b;
+      --gold: #e8c49a;
+      --gold-bright: #ffe4b8;
+      --cream: #fff8fa;
+      --violet: #c9a0dc;
+      --shadow: rgba(92, 26, 62, 0.35);
+      --font-script: 'Marck Script', cursive;
+      --font-display: 'Cormorant', 'Times New Roman', serif;
+      --font-body: 'EB Garamond', Georgia, serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      color: var(--cream);
+      overflow-x: hidden;
+      background: #120810;
+    }
+
+    /* Aurora background */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 20% 50%, rgba(139, 58, 107, 0.4) 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 20%, rgba(212, 104, 154, 0.25) 0%, transparent 45%),
+                  radial-gradient(ellipse at 60% 80%, rgba(201, 160, 220, 0.2) 0%, transparent 50%),
+                  linear-gradient(160deg, #0d0509 0%, #1a0a14 25%, #2a1025 50%, #1a0812 75%, #0d0509 100%);
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      animation: auroraMove 12s ease-in-out infinite;
+    }
+
+    .aurora-blob:nth-child(1) {
+      width: 600px; height: 600px;
+      background: rgba(212, 104, 154, 0.35);
+      top: -10%; left: -10%;
+      animation-delay: 0s;
+    }
+
+    .aurora-blob:nth-child(2) {
+      width: 500px; height: 500px;
+      background: rgba(201, 160, 220, 0.3);
+      top: 40%; right: -15%;
+      animation-delay: -4s;
+    }
+
+    .aurora-blob:nth-child(3) {
+      width: 450px; height: 450px;
+      background: rgba(139, 58, 107, 0.4);
+      bottom: -10%; left: 30%;
+      animation-delay: -8s;
+    }
+
+    @keyframes auroraMove {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.1); }
+      66% { transform: translate(-30px, 20px) scale(0.95); }
+    }
+
+    /* Floating hearts & petals */
+    .hearts-bg, .petals-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 10px rgba(240, 168, 196, 0.5));
+    }
+
+    .petal {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(ellipse, var(--rose) 0%, var(--rose-deep) 100%);
+      border-radius: 50% 0 50% 0;
+      opacity: 0;
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(105vh) rotate(0deg) scale(0.4); }
+      8% { opacity: 0.75; }
+      92% { opacity: 0.4; }
+      100% { opacity: 0; transform: translateY(-5vh) rotate(720deg) scale(1.3); }
+    }
+
+    @keyframes petalFall {
+      0% { opacity: 0; transform: translateY(-5vh) rotate(0deg) translateX(0); }
+      10% { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(105vh) rotate(360deg) translateX(80px); }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-ring {
+      position: absolute;
+      border: 1px solid rgba(240, 168, 196, 0.15);
+      border-radius: 50%;
+      animation: ringPulse 6s ease-in-out infinite;
+    }
+
+    .hero-ring:nth-child(1) { width: 280px; height: 280px; animation-delay: 0s; }
+    .hero-ring:nth-child(2) { width: 380px; height: 380px; animation-delay: -2s; border-color: rgba(232, 196, 154, 0.1); }
+    .hero-ring:nth-child(3) { width: 480px; height: 480px; animation-delay: -4s; }
+
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.08); opacity: 0.8; }
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-hearts-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+    }
+
+    .hero-hearts-row span {
+      display: inline-block;
+      animation: heartbeat 1.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(240, 168, 196, 0.7));
+    }
+
+    .hero-hearts-row span:nth-child(2) { animation-delay: 0.15s; }
+    .hero-hearts-row span:nth-child(3) { animation-delay: 0.3s; }
+    .hero-hearts-row span:nth-child(4) { animation-delay: 0.45s; }
+    .hero-hearts-row span:nth-child(5) { animation-delay: 0.6s; }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.2); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.12); }
+      70% { transform: scale(1); }
+    }
+
+    .hero-for {
+      font-family: var(--font-script);
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--rose-light);
+      opacity: 0.85;
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-script {
+      font-family: var(--font-script);
+      font-size: clamp(3.2rem, 10vw, 6.5rem);
+      background: linear-gradient(135deg, var(--cream) 0%, var(--rose-light) 40%, var(--gold-bright) 70%, var(--rose) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 5s ease infinite;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    .hero-rotating {
+      font-family: var(--font-body);
+      font-size: clamp(1.15rem, 3vw, 1.65rem);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--rose);
+      min-height: 2.5rem;
+      margin-top: 1rem;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .hero-rotating.fade { opacity: 0; transform: translateY(10px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 1rem 1.5rem;
+      background: rgba(255, 248, 250, 0.05);
+      border: 1px solid rgba(240, 168, 196, 0.15);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+      min-width: 100px;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255, 248, 250, 0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 0.25rem;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255, 248, 250, 0.4);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+    }
+
+    .scroll-arrow {
+      width: 24px;
+      height: 24px;
+      border-right: 2px solid var(--rose);
+      border-bottom: 2px solid var(--rose);
+      transform: rotate(45deg);
+      animation: bounce 2s ease infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50% { transform: rotate(45deg) translateY(8px); }
+    }
+
+    /* Sections */
+    section { position: relative; z-index: 2; }
+
+    .section-header {
+      text-align: center;
+      padding: 0 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5vw, 3.1rem);
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+
+    .section-title em {
+      font-family: var(--font-script);
+      font-style: normal;
+      font-size: 1.25em;
+      color: var(--rose);
+    }
+
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rose), var(--gold), var(--rose), transparent);
+      margin: 1rem auto 0;
+    }
+
+    /* Filter tabs */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      padding: 0 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      padding: 0.5rem 1.2rem;
+      background: rgba(255, 248, 250, 0.04);
+      border: 1px solid rgba(240, 168, 196, 0.2);
+      border-radius: 30px;
+      color: rgba(255, 248, 250, 0.7);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--rose);
+      color: var(--cream);
+      background: rgba(240, 168, 196, 0.1);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--rose-deep), var(--wine-soft));
+      border-color: transparent;
+      color: var(--cream);
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+
+    /* Bento grid */
+    .variations {
+      padding: 5rem 1.5rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .love-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(255, 248, 250, 0.07) 0%, rgba(240, 168, 196, 0.04) 100%);
+      border: 1px solid rgba(240, 168, 196, 0.18);
+      border-radius: 22px;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+      cursor: default;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(40px) scale(0.95);
+    }
+
+    .love-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+
+    .love-card.featured {
+      grid-column: span 2;
+      padding: 2.5rem 2rem;
+    }
+
+    .love-card.featured .card-text { font-size: 1.8rem; }
+    .love-card.featured .card-heart { font-size: 3.5rem; }
+
+    .love-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 22px;
+      padding: 1px;
+      background: linear-gradient(135deg, transparent, rgba(240, 168, 196, 0.3), rgba(232, 196, 154, 0.2), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .love-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(240, 168, 196, 0.08) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .love-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 60px var(--shadow), 0 0 50px rgba(240, 168, 196, 0.12);
+      border-color: rgba(240, 168, 196, 0.45);
+    }
+
+    .love-card:hover::before,
+    .love-card:hover::after { opacity: 1; }
+
+    .love-card.hidden { display: none; }
+
+    .card-category {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      opacity: 0.6;
+    }
+
+    .card-heart {
+      font-size: 2.8rem;
+      margin-bottom: 0.85rem;
+      display: inline-block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .love-card:hover .card-heart { animation: heartPop 0.55s ease; }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.45); }
+      60% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+
+    .card-text {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+      position: relative;
+      z-index: 1;
+      letter-spacing: 0.015em;
+    }
+
+    .card-lang {
+      font-size: 0.8rem;
+      color: var(--rose);
+      letter-spacing: 0.12em;
+      opacity: 0.65;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Heart animation classes */
+    .heart-pulse { animation: heartPulse 1.5s ease infinite; }
+    .heart-bounce { animation: heartBounce 1s ease infinite; display: inline-block; }
+    .heart-glow { text-shadow: 0 0 25px rgba(240, 168, 196, 0.9), 0 0 50px rgba(212, 104, 154, 0.4); }
+    .heart-spin { animation: heartSpin 4s linear infinite; display: inline-block; }
+    .heart-swing { animation: heartSwing 2s ease-in-out infinite; display: inline-block; transform-origin: center bottom; }
+    .heart-flicker { animation: heartFlicker 2s ease infinite; }
+    .heart-float { animation: heartFloat 3s ease-in-out infinite; display: inline-block; }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    @keyframes heartBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes heartSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes heartSwing {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(8deg); }
+    }
+
+    @keyframes heartFlicker {
+      0%, 100% { opacity: 1; filter: brightness(1); }
+      50% { opacity: 0.7; filter: brightness(1.4); }
+    }
+
+    @keyframes heartFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Quote carousel */
+    .quotes-section {
+      padding: 4rem 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .quote-box {
+      position: relative;
+      padding: 3rem 2.5rem;
+      background: linear-gradient(145deg, rgba(92, 26, 62, 0.3) 0%, rgba(255, 248, 250, 0.04) 100%);
+      border: 1px solid rgba(240, 168, 196, 0.2);
+      border-radius: 28px;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+
+    .quote-box::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-family: var(--font-script);
+      font-size: 8rem;
+      color: rgba(240, 168, 196, 0.12);
+      line-height: 1;
+    }
+
+    .quote-text {
+      font-family: var(--font-body);
+      font-size: clamp(1.25rem, 3.5vw, 1.85rem);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--cream);
+      min-height: 5rem;
+      transition: opacity 0.5s ease;
+    }
+
+    .quote-heart {
+      font-size: 2rem;
+      margin-top: 1.5rem;
+      animation: heartbeat 1.2s ease infinite;
+    }
+
+    .quote-dots {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .quote-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(240, 168, 196, 0.3);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+    }
+
+    .quote-dot.active {
+      background: var(--rose);
+      transform: scale(1.3);
+      box-shadow: 0 0 12px rgba(240, 168, 196, 0.6);
+    }
+
+    /* Interactive */
+    .interactive {
+      text-align: center;
+      padding: 4rem 1.5rem 5rem;
+    }
+
+    .magic-btn {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      padding: 1.1rem 2.8rem;
+      background: linear-gradient(135deg, var(--rose-deep) 0%, var(--wine) 100%);
+      color: var(--cream);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 35px var(--shadow);
+      letter-spacing: 0.04em;
+      overflow: hidden;
+    }
+
+    .magic-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .magic-btn:hover::before { transform: translateX(100%); }
+    .magic-btn:hover { transform: scale(1.06); box-shadow: 0 15px 45px rgba(212, 104, 154, 0.45); }
+    .magic-btn:active { transform: scale(0.97); }
+
+    .magic-message {
+      margin-top: 2rem;
+      font-family: var(--font-script);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      min-height: 4rem;
+      color: var(--rose-light);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      text-shadow: 0 0 30px rgba(240, 168, 196, 0.3);
+      letter-spacing: 0.02em;
+    }
+
+    .magic-message.fade { opacity: 0; transform: scale(0.95); }
+
+    /* Burst */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 1.5rem;
+      animation: burst 1.2s ease forwards;
+    }
+
+    @keyframes burst {
+      0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0) rotate(var(--rot)); }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: sparkleAnim 3s ease infinite;
+    }
+
+    .sparkle::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 0.7rem;
+      opacity: 0;
+    }
+
+    @keyframes sparkleAnim {
+      0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1) rotate(180deg); }
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2.5rem 1.5rem 3rem;
+      border-top: 1px solid rgba(240, 168, 196, 0.1);
+    }
+
+    footer p {
+      font-family: var(--font-script);
+      font-size: 1.6rem;
+      color: rgba(255, 248, 250, 0.55);
+      letter-spacing: 0.03em;
+    }
+
+    footer .footer-hearts {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      letter-spacing: 0.3em;
+    }
+
+    footer .footer-hearts span {
+      display: inline-block;
+      animation: heartbeat 1.2s ease infinite;
+    }
+
+    footer .footer-hearts span:nth-child(2) { animation-delay: 0.2s; }
+    footer .footer-hearts span:nth-child(3) { animation-delay: 0.4s; }
+
+    /* Her World Section */
+    .her-world {
+      padding: 5rem 1.5rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .her-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      padding: 0 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .her-tab {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      padding: 0.5rem 1.2rem;
+      background: rgba(255, 248, 250, 0.04);
+      border: 1px solid rgba(240, 168, 196, 0.2);
+      border-radius: 30px;
+      color: rgba(255, 248, 250, 0.7);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .her-tab:hover {
+      border-color: var(--rose);
+      color: var(--cream);
+      background: rgba(240, 168, 196, 0.1);
+    }
+
+    .her-tab.active {
+      background: linear-gradient(135deg, var(--rose-deep), var(--wine-soft));
+      border-color: transparent;
+      color: var(--cream);
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+
+    .her-content {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .her-content.active {
+      display: block;
+    }
+
+    .her-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .her-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(255, 248, 250, 0.06) 0%, rgba(240, 168, 196, 0.03) 100%);
+      border: 1px solid rgba(240, 168, 196, 0.15);
+      border-radius: 20px;
+      padding: 1.5rem 1.25rem;
+      backdrop-filter: blur(16px);
+      transition: all 0.4s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .her-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .her-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(240, 168, 196, 0.4);
+      box-shadow: 0 15px 40px var(--shadow);
+    }
+
+    .her-card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+      display: inline-block;
+      filter: drop-shadow(0 0 8px rgba(240, 168, 196, 0.4));
+    }
+
+    .her-card-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.35rem;
+    }
+
+    .her-card-text {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: rgba(255, 248, 250, 0.65);
+      line-height: 1.5;
+    }
+
+    .her-card.featured {
+      grid-column: span 2;
+    }
+
+    .her-card.featured .her-card-title {
+      font-size: 1.3rem;
+    }
+
+    .her-card.featured .her-card-text {
+      font-size: 1.05rem;
+    }
+
+    .trait-card {
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+    }
+
+    .trait-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .trait-name {
+      font-family: var(--font-script);
+      font-size: 1.8rem;
+      color: var(--rose-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .trait-desc {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: rgba(255, 248, 250, 0.6);
+      line-height: 1.55;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 1rem;
+      background: rgba(255, 248, 250, 0.03);
+      border-radius: 14px;
+      margin-bottom: 0.8rem;
+      border-left: 3px solid var(--rose);
+      transition: all 0.3s ease;
+    }
+
+    .detail-item:hover {
+      background: rgba(240, 168, 196, 0.08);
+      transform: translateX(4px);
+    }
+
+    .detail-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .detail-text {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: rgba(255, 248, 250, 0.75);
+      line-height: 1.5;
+    }
+
+    .country-card {
+      position: relative;
+      overflow: hidden;
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+
+    .country-flag {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .country-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+
+    .country-note {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--rose);
+      font-style: italic;
+      opacity: 0.85;
+    }
+
+    .countries-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      .her-card.featured { grid-column: span 1; }
+    }
+
+    @media (max-width: 700px) {
+      .love-card.featured { grid-column: span 1; }
+      .hero-stats { gap: 1rem; }
+      .stat { min-width: 80px; padding: 0.75rem 1rem; }
+      .quote-box { padding: 2rem 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+  </div>
+  <div class="hearts-bg" id="heartsBg"></div>
+  <div class="petals-bg" id="petalsBg"></div>
+
+  <section class="hero">
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-content">
+      <div class="hero-hearts-row">
+        <span>💕</span><span>❤️</span><span>💖</span><span>❤️</span><span>💕</span>
+      </div>
+      <p class="hero-for">для Киры</p>
+      <h1 class="hero-script">Я тебя люблю</h1>
+      <p class="hero-rotating" id="heroRotating">Каждое слово — как биение сердца...</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-label">раз</span></div>
+        <div class="stat"><span class="stat-num">♥</span><span class="stat-label">навсегда</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">искренне</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>листай вниз</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <section class="variations">
+    <div class="section-header">
+      <span class="section-tag">слова любви</span>
+      <h2 class="section-title">Скажу тебе <em>по-разному</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="ru">Русский</button>
+      <button class="filter-btn" data-filter="world">Мир</button>
+      <button class="filter-btn" data-filter="poetry">Поэзия</button>
+      <button class="filter-btn" data-filter="cute">Нежность</button>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <section class="quotes-section">
+    <div class="section-header">
+      <span class="section-tag">от сердца</span>
+      <h2 class="section-title">Мои <em>обещания</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="quote-box">
+      <p class="quote-text" id="quoteText"></p>
+      <div class="quote-heart" id="quoteHeart">💝</div>
+      <div class="quote-dots" id="quoteDots"></div>
+    </div>
+  </section>
+
+  <section class="interactive">
+    <button class="magic-btn" id="magicBtn">✨ Нажми — и почувствуй любовь ✨</button>
+    <p class="magic-message" id="magicMessage"></p>
+  </section>
+
+  <section class="her-world">
+    <div class="section-header">
+      <span class="section-tag">о ней</span>
+      <h2 class="section-title">Её <em>мирок</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="her-tabs" id="herTabs">
+      <button class="her-tab active" data-tab="flowers">🌿 Цветы</button>
+      <button class="her-tab" data-tab="countries">✈️ Путешествия</button>
+      <button class="her-tab" data-tab="hobbies">🎨 Хобби</button>
+      <button class="her-tab" data-tab="favorites">💝 Любимое</button>
+      <button class="her-tab" data-tab="traits">✨ Её характер</button>
+      <button class="her-tab" data-tab="details">💫 Милые детали</button>
+    </div>
+
+    <div class="her-content active" id="tab-flowers"></div>
+    <div class="her-content" id="tab-countries"></div>
+    <div class="her-content" id="tab-hobbies"></div>
+    <div class="her-content" id="tab-favorites"></div>
+    <div class="her-content" id="tab-traits"></div>
+    <div class="her-content" id="tab-details"></div>
+  </section>
+
+  <footer>
+    <p>Для Киры — с тёплыми пожеланиями</p>
+    <div class="footer-hearts">
+      <span>💗</span><span>💕</span><span>💗</span>
+    </div>
+  </footer>
+
+  <script>
+    const heartClasses = ['heart-pulse', 'heart-bounce', 'heart-glow', 'heart-spin', 'heart-swing', 'heart-flicker', 'heart-float'];
+
+    const loveVariations = [
+      { text: 'Я тебя люблю', heart: '❤️', lang: 'Русский', cat: 'ru', featured: true },
+      { text: 'Я очень тебя люблю', heart: '💕', lang: 'Русский', cat: 'ru' },
+      { text: 'Люблю тебя бесконечно', heart: '💖', lang: 'Русский', cat: 'ru' },
+      { text: 'Безумно тебя люблю', heart: '💓', lang: 'Русский', cat: 'ru' },
+      { text: 'Обожаю тебя', heart: '🥰', lang: 'Русский', cat: 'cute' },
+      { text: 'Ты — моё сердце', heart: '💗', lang: 'Русский', cat: 'poetry' },
+      { text: 'Ты — моя любовь', heart: '💝', lang: 'Русский', cat: 'poetry' },
+      { text: 'Люблю тебя всей душой', heart: '🫶', lang: 'Русский', cat: 'poetry' },
+      { text: 'Ты — всё для меня', heart: '♥', lang: 'Русский', cat: 'poetry' },
+      { text: 'Мне повезло с тобой', heart: '🍀💕', lang: 'Русский', cat: 'cute' },
+      { text: 'Ты — моё счастье', heart: '✨💖', lang: 'Русский', cat: 'cute' },
+      { text: 'Скучаю по тебе', heart: '🥺💗', lang: 'Русский', cat: 'cute' },
+      { text: 'Ты — моя душа', heart: '✨❤️', lang: 'Русский', cat: 'poetry' },
+      { text: 'Люблю тебя до луны и обратно', heart: '🌙❤️', lang: 'Русский', cat: 'poetry', featured: true },
+      { text: 'Ты — лучшее, что у меня есть', heart: '🌹', lang: 'Русский', cat: 'poetry' },
+      { text: 'Моё сердце — твоё', heart: '💞', lang: 'Русский', cat: 'poetry' },
+      { text: 'Люблю каждую твою улыбку', heart: '😊💕', lang: 'Русский', cat: 'cute' },
+      { text: 'Ты — моя мечта', heart: '💫', lang: 'Русский', cat: 'poetry' },
+      { text: 'Ты — особенная', heart: '✨', lang: 'Русский', cat: 'poetry' },
+      { text: 'Ценю тебя', heart: '🤍', lang: 'Русский', cat: 'poetry' },
+      { text: 'Буду ценить тебя всегда', heart: '🤍', lang: 'Русский', cat: 'poetry' },
+      { text: 'Люблю тебя сильнее вчера', heart: '📈❤️', lang: 'Русский', cat: 'cute' },
+      { text: 'Ты — моё солнце', heart: '☀️💖', lang: 'Русский', cat: 'poetry' },
+      { text: 'Общение с тобой — волшебство', heart: '🌸', lang: 'Русский', cat: 'poetry' },
+      { text: 'I love you', heart: '❤️‍🔥', lang: 'English', cat: 'world' },
+      { text: 'I love you so much', heart: '💕', lang: 'English', cat: 'world' },
+      { text: 'I adore you', heart: '🥰', lang: 'English', cat: 'world' },
+      { text: 'You are my everything', heart: '💫', lang: 'English', cat: 'world' },
+      { text: 'Je t\'aime', heart: '💘', lang: 'Français', cat: 'world' },
+      { text: 'Je t\'aime à la folie', heart: '💝', lang: 'Français', cat: 'world' },
+      { text: 'Ti amo', heart: '💞', lang: 'Italiano', cat: 'world' },
+      { text: 'Ti amo con tutto il cuore', heart: '❤️', lang: 'Italiano', cat: 'world' },
+      { text: 'Te quiero', heart: '💟', lang: 'Español', cat: 'world' },
+      { text: 'Te amo', heart: '❤️‍🔥', lang: 'Español', cat: 'world' },
+      { text: 'Ich liebe dich', heart: '♡', lang: 'Deutsch', cat: 'world' },
+      { text: 'Ik hou van je', heart: '💗', lang: 'Nederlands', cat: 'world' },
+      { text: 'Jag älskar dig', heart: '💙', lang: 'Svenska', cat: 'world' },
+      { text: 'Kocham cię', heart: '💜', lang: 'Polski', cat: 'world' },
+      { text: 'Szeretlek', heart: '💕', lang: 'Magyar', cat: 'world' },
+      { text: 'Mahal kita', heart: '💗', lang: 'Filipino', cat: 'world' },
+      { text: '愛してる', heart: '💜', lang: '日本語', cat: 'world' },
+      { text: '사랑해', heart: '💙', lang: '한국어', cat: 'world' },
+      { text: '我爱你', heart: '❤️', lang: '中文', cat: 'world' },
+      { text: 'أحبك', heart: '🤍', lang: 'العربية', cat: 'world' },
+      { text: 'Σ\' αγαπώ', heart: '💙', lang: 'Ελληνικά', cat: 'world' },
+      { text: 'Eu te amo', heart: '💕', lang: 'Português', cat: 'world' },
+      { text: 'Seni seviyorum', heart: '❤️', lang: 'Türkçe', cat: 'world' },
+      { text: 'Miluji tě', heart: '💞', lang: 'Čeština', cat: 'world' },
+      { text: 'Volim te', heart: '💗', lang: 'Hrvatski', cat: 'world' },
+    ];
+
+    const heroPhrases = [
+      'Каждое слово — как биение сердца...',
+      'Ты — причина моей улыбки...',
+      'С тобой время останавливается...',
+      'Мир прекрасен, потому что ты в нём...',
+      'Ты — моё самое прекрасное «да»...',
+      'Я люблю тебя — и это навсегда...',
+    ];
+
+    const poems = [
+      {
+        title: 'Утро',
+        lines: [
+          'Ты — как утро без тумана,',
+          'Как первая звезда в окне.',
+          'В каждом дне — одно желанье:',
+          'Общаться с тобой и любить в тиши.',
+        ],
+        heart: '🌅',
+      },
+      {
+        title: 'Имя',
+        lines: [
+          'Есть имена — как тихий свет,',
+          'Что греет сердце изнутри.',
+          'И одно из них — <span class="name">Кира</span>,',
+          'Ты — моя любовь, мой смысл, мой путь.',
+        ],
+        heart: '✨',
+      },
+      {
+        title: 'Сердце',
+        lines: [
+          'Моё сердце знает только ты —',
+          'Его покой и его буря.',
+          'Пусть время листает страницы,',
+          'А я скажу: «Люблю» — снова.',
+        ],
+        heart: '💓',
+      },
+      {
+        title: 'Навсегда',
+        lines: [
+          'Не нужны мне далёкие моря —',
+          'Достаточно твоих писем.',
+          'Ты — моя нежная история,',
+          'Мой верный, тёплый, светлый сказ.',
+        ],
+        heart: '🌹',
+      },
+      {
+        title: 'Тишина',
+        lines: [
+          'Когда пишем — всё равно слышу',
+          'Твоё сердце в тишине.',
+          'И понимаю без слов — люблю',
+          'Тебя, <span class="name">Кира</span>, одну в душе.',
+        ],
+        heart: '🌙',
+      },
+    ];
+
+    const quotes = [
+      { text: 'Я буду ценить тебя в каждом рассвете и каждом закате.', heart: '💝' },
+      { text: 'Ты — та, ради которой хочется просыпаться.', heart: '🌅' },
+      { text: 'Ты очень важна для меня.', heart: '💖' },
+      { text: 'Общение с тобой — музыка для души.', heart: '🎵' },
+      { text: 'Ценю тебя — сегодня, завтра, всегда.', heart: '♾️' },
+      { text: 'Ты — мой самый прекрасный момент.', heart: '🌹' },
+      { text: 'Каждое наше письмо — особенное приключение.', heart: '📖' },
+      { text: 'Ты — это волшебство, которое мне нужно.', heart: '✨' },
+    ];
+
+    const magicMessages = [
+      'Ты — самое прекрасное, что случилось со мной 💕',
+      'Каждое сообщение с тобой — подарок ✨',
+      'Ты очень важна для меня 💖',
+      'Ценю тебя больше, чем слова могут сказать 🌹',
+      'Ты — моя мечта, ставшая реальностью 💫',
+      'С тобой я становлюсь лучше 🌸',
+      'Ты — причина моей улыбки 😊❤️',
+      'Ты — моё солнце в пасмурный день ☀️',
+      'Ценю тебя больше, чем вчера, меньше, чем завтра 📈',
+      'Ты — самая особенная на свете 🥰',
+      'Без тебя мир был бы серым 🌈',
+      'Кира, ты — моё волшебство 🕊️',
+      'Рад, что ты есть — всегда ✨',
+      'Каждая секунда общения с тобой — радость ⏳💕',
+    ];
+
+    const hearts = ['❤️','💕','💖','💗','💓','💝','💘','💞','💟','♥','♡','🫶','❤️‍🔥','💜','💙','🩷','🩵','🤍','🌹','✨','💫','🌸','🥰'];
+
+    const catLabels = { ru: 'RU', world: '🌍', poetry: '✦', cute: '♡' };
+
+    // Render cards
+    const grid = document.getElementById('cardsGrid');
+    loveVariations.forEach((item, i) => {
+      const hc = heartClasses[i % heartClasses.length];
+      const card = document.createElement('div');
+      card.className = 'love-card' + (item.featured ? ' featured' : '');
+      card.dataset.cat = item.cat;
+      card.innerHTML = `
+        <span class="card-category">${catLabels[item.cat] || ''}</span>
+        <div class="card-heart ${hc}">${item.heart}</div>
+        <p class="card-text">${item.text}</p>
+        <span class="card-lang">${item.lang}</span>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Scroll reveal
+    const cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), idx * 40);
+          cardObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.love-card').forEach(c => cardObserver.observe(c));
+
+    // Filters
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.love-card').forEach(card => {
+          const show = f === 'all' || card.dataset.cat === f;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    // Hero rotating text
+    const heroEl = document.getElementById('heroRotating');
+    let heroIdx = 0;
+    setInterval(() => {
+      heroEl.classList.add('fade');
+      setTimeout(() => {
+        heroIdx = (heroIdx + 1) % heroPhrases.length;
+        heroEl.textContent = heroPhrases[heroIdx];
+        heroEl.classList.remove('fade');
+      }, 600);
+    }, 4000);
+
+    // Quote carousel
+    const quoteText = document.getElementById('quoteText');
+    const quoteHeart = document.getElementById('quoteHeart');
+    const quoteDots = document.getElementById('quoteDots');
+    let quoteIdx = 0;
+
+    quotes.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'quote-dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => goQuote(i));
+      quoteDots.appendChild(dot);
+    });
+
+    function goQuote(i) {
+      quoteIdx = i;
+      quoteText.style.opacity = 0;
+      setTimeout(() => {
+        quoteText.textContent = quotes[i].text;
+        quoteHeart.textContent = quotes[i].heart;
+        quoteText.style.opacity = 1;
+        document.querySelectorAll('.quote-dot').forEach((d, j) => d.classList.toggle('active', j === i));
+      }, 300);
+    }
+
+    goQuote(0);
+    setInterval(() => goQuote((quoteIdx + 1) % quotes.length), 5000);
+
+    // Floating hearts
+    const heartsBg = document.getElementById('heartsBg');
+    function createFloatingHeart() {
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (Math.random() * 1.8 + 0.7) + 'rem';
+      h.style.animationDuration = (Math.random() * 10 + 10) + 's';
+      h.style.animationDelay = Math.random() * 3 + 's';
+      heartsBg.appendChild(h);
+      setTimeout(() => h.remove(), 25000);
+    }
+
+    for (let i = 0; i < 25; i++) createFloatingHeart();
+    setInterval(createFloatingHeart, 1800);
+
+    // Petals
+    const petalsBg = document.getElementById('petalsBg');
+    function createPetal() {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (Math.random() * 8 + 10) + 's';
+      p.style.animationDelay = Math.random() * 5 + 's';
+      p.style.opacity = 0.3 + Math.random() * 0.4;
+      petalsBg.appendChild(p);
+      setTimeout(() => p.remove(), 20000);
+    }
+
+    for (let i = 0; i < 15; i++) createPetal();
+    setInterval(createPetal, 2500);
+
+    // Sparkles
+    for (let i = 0; i < 25; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 100 + 'vh';
+      s.style.animationDelay = Math.random() * 4 + 's';
+      s.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+      document.body.appendChild(s);
+    }
+
+    // Magic button
+    const magicBtn = document.getElementById('magicBtn');
+    const magicMessage = document.getElementById('magicMessage');
+    let msgIdx = 0;
+
+    magicBtn.addEventListener('click', (e) => {
+      magicMessage.classList.add('fade');
+      setTimeout(() => {
+        magicMessage.textContent = magicMessages[msgIdx];
+        magicMessage.classList.remove('fade');
+        msgIdx = (msgIdx + 1) % magicMessages.length;
+      }, 400);
+      burstHearts(e.clientX, e.clientY, 16);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.magic-btn, .filter-btn, .quote-dot, .her-tab, .add-wish-btn')) return;
+      if (Math.random() > 0.65) burstHearts(e.clientX, e.clientY, 6);
+    });
+
+    function burstHearts(x, y, count) {
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('div');
+        h.className = 'burst-heart';
+        h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        h.style.left = x + 'px';
+        h.style.top = y + 'px';
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.6;
+        const dist = 70 + Math.random() * 100;
+        h.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        h.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        h.style.setProperty('--rot', (Math.random() * 360) + 'deg');
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1200);
+      }
+    }
+
+    // Her World Data
+    const herData = {
+      flowers: [
+        { icon: '🌼', title: 'Ромашки', text: 'Нежные, как её душа — её сердце тает от них', featured: true },
+        { icon: '💜', title: 'Сирень', text: 'Весеннее волшебство с незабываемым ароматом' },
+        { icon: '🌹', title: 'Кустовые розы', text: 'Пышные, живые и такие же многогранные, как она сама' },
+        { icon: '🌷', title: 'Абстрактные букеты', text: 'Смешение разных цветов — в одном прекрасном хаосе красок' },
+        { icon: '🌺', title: 'Лилии', text: 'Изысканные, элегантные и с особой, особенной красотой' },
+      ],
+      countries: [
+        { flag: '🇯🇵', name: 'Япония' },
+        { flag: '🇨🇿', name: 'Чехия' },
+        { flag: '🇨🇳', name: 'Китай' },
+        { flag: '🇳🇴', name: 'Норвегия' },
+        { flag: '🇮🇹', name: 'Италия' },
+        { flag: '🇫🇷', name: 'Франция', note: 'ради Парижа' },
+        { flag: '🇳🇿', name: 'Новая Зеландия' },
+        { flag: '🇹🇭', name: 'Таиланд', note: 'хочет там пожить' },
+        { flag: '🇺🇸', name: 'Орегон', note: 'штат США, очень хочет' },
+        { flag: '🇷🇸', name: 'Сербия' },
+      ],
+      hobbies: [
+        { icon: '🎨', title: 'Рисование картин', text: 'Они очень красивые — каждое полотно как её маленький мир', featured: true },
+        { icon: '📦', title: 'Собирание боксов', text: 'Хочет собирать в них игрушки и сокровища по цветам' },
+      ],
+      favorites: [
+        { icon: '🎬', title: 'Сумерки & Обитель зла', text: 'Фильмы, которые откликаются в её сердце' },
+        { icon: '🎵', title: 'Русский реп', text: 'Очки-сердечки, сметана band', text2: 'dabbackwood ghostbless.mp3', featured: true },
+        { icon: '🍰', title: 'Торт «Фиалка»', text: 'От Kulikov — ее слабость' },
+        { icon: '🍫', title: 'Буэно', text: 'Нежные шоколадные вкусы — её выбор' },
+        { icon: '🦐', title: 'Морепродукты', text: 'Креветки и роллы — её страсть' },
+        { icon: '💧', title: 'Прохладная вода', text: 'Освежает и дарит энергию' },
+        { icon: '🍑', title: 'Персики', text: 'Сладкие, солнечные, как она сама' },
+        { icon: '💆', title: 'Массаж', text: 'Любит расслабляющие прикосновения' },
+      ],
+      traits: [
+        { icon: '💫', name: 'Честная', desc: 'Всегда говорит то, что думает, без фальши и обмана' },
+        { icon: '💖', name: 'Добрая', desc: 'Её сердце способно согреть даже самый холодный день' },
+        { icon: '🎯', name: 'Прямолинейная', desc: 'Открытая и искренняя в каждом слове' },
+        { icon: '🤝', name: 'Отзывчивая', desc: 'Всегда готова прийти на помощь и поддержать' },
+        { icon: '✨', name: 'Очень хорошая', desc: 'Это та самая, которую бережёшь и ценишь' },
+      ],
+      details: [
+        { icon: '💧', text: 'Растирает слёзы по лицу, когда плачет — говорит, это помогает от акне' },
+        { icon: '💭', text: 'Не рассказывает о переживаниях и плохих событиях' },
+        { icon: '🫂', text: 'Боится показать себя слабой — хочет быть сильной для меня' },
+        { icon: '😊', text: 'Когда стесняется — не знает, что сказать, и растеряна' },
+        { icon: '💕', text: 'Её смущение вызывают мои слова и чувства к ней' },
+        { icon: '🐰', text: 'Любит, когда я называю её «заей» 🥰' },
+        { icon: '🌙', text: 'Не любит спать днём — предпочитает ночную тишину' },
+        { icon: '💨', text: 'Не сушит голову после душа — любит естественность' },
+        { icon: '🧹', text: 'Любит убираться — вокруг неё всегда порядок' },
+        { icon: '🧠', text: 'Любит быть умной — её разум одно из её чудес' },
+        { icon: '🌊', text: 'Не любит океанариум и глубину' },
+        { icon: '🌧️', text: 'Любит дождь — уют и звуки капель по окнам' },
+        { icon: '☀️', text: 'Не любит жару — прохлада её стихия' },
+        { icon: '🚗', text: 'Не любит быструю езду на машине' },
+      ],
+    };
+
+    // Render Her World
+    function renderHerWorld() {
+      // Flowers
+      const flowersEl = document.getElementById('tab-flowers');
+      let flowersHtml = '<div class="her-grid">';
+      herData.flowers.forEach((item, i) => {
+        flowersHtml += `
+          <div class="her-card ${item.featured ? 'featured' : ''}" data-her-index="${i}">
+            <div class="her-card-icon">${item.icon}</div>
+            <div class="her-card-title">${item.title}</div>
+            <div class="her-card-text">${item.text}</div>
+          </div>
+        `;
+      });
+      flowersHtml += '</div>';
+      flowersEl.innerHTML = flowersHtml;
+
+      // Countries
+      const countriesEl = document.getElementById('tab-countries');
+      let countriesHtml = '<div class="countries-list">';
+      herData.countries.forEach((item, i) => {
+        countriesHtml += `
+          <div class="her-card country-card" data-her-index="${i}">
+            <span class="country-flag">${item.flag}</span>
+            <div class="country-name">${item.name}</div>
+            ${item.note ? `<div class="country-note">${item.note}</div>` : ''}
+          </div>
+        `;
+      });
+      countriesHtml += '</div>';
+      countriesEl.innerHTML = countriesHtml;
+
+      // Hobbies
+      const hobbiesEl = document.getElementById('tab-hobbies');
+      let hobbiesHtml = '<div class="her-grid">';
+      herData.hobbies.forEach((item, i) => {
+        hobbiesHtml += `
+          <div class="her-card ${item.featured ? 'featured' : ''}" data-her-index="${i}">
+            <div class="her-card-icon">${item.icon}</div>
+            <div class="her-card-title">${item.title}</div>
+            <div class="her-card-text">${item.text}</div>
+          </div>
+        `;
+      });
+      hobbiesHtml += '</div>';
+      hobbiesEl.innerHTML = hobbiesHtml;
+
+      // Favorites
+      const favsEl = document.getElementById('tab-favorites');
+      let favsHtml = '<div class="her-grid">';
+      herData.favorites.forEach((item, i) => {
+        favsHtml += `
+          <div class="her-card ${item.featured ? 'featured' : ''}" data-her-index="${i}">
+            <div class="her-card-icon">${item.icon}</div>
+            <div class="her-card-title">${item.title}</div>
+            <div class="her-card-text">
+              ${item.text}
+              ${item.text2 ? `<br><span style="opacity: 0.8;">${item.text2}</span>` : ''}
+            </div>
+          </div>
+        `;
+      });
+      favsHtml += '</div>';
+      favsEl.innerHTML = favsHtml;
+
+      // Traits
+      const traitsEl = document.getElementById('tab-traits');
+      let traitsHtml = '<div class="her-grid">';
+      herData.traits.forEach((item, i) => {
+        traitsHtml += `
+          <div class="her-card trait-card" data-her-index="${i}">
+            <div class="trait-icon">${item.icon}</div>
+            <div class="trait-name">${item.name}</div>
+            <div class="trait-desc">${item.desc}</div>
+          </div>
+        `;
+      });
+      traitsHtml += '</div>';
+      traitsEl.innerHTML = traitsHtml;
+
+      // Details
+      const detailsEl = document.getElementById('tab-details');
+      let detailsHtml = '';
+      herData.details.forEach((item, i) => {
+        detailsHtml += `
+          <div class="detail-item" data-her-index="${i}">
+            <div class="detail-icon">${item.icon}</div>
+            <div class="detail-text">${item.text}</div>
+          </div>
+        `;
+      });
+      detailsEl.innerHTML = detailsHtml;
+
+      // Animate in for default active tab
+      setTimeout(() => animateHerCards('flowers'), 100);
+    }
+
+    function animateHerCards(tabName) {
+      const tabEl = document.getElementById('tab-' + tabName);
+      const cards = tabEl.querySelectorAll('[data-her-index]');
+      cards.forEach((card, idx) => {
+        setTimeout(() => card.classList.add('visible'), idx * 60);
+      });
+    }
+
+    // Her tabs switching
+    const herTabs = document.querySelectorAll('.her-tab');
+    herTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabName = tab.dataset.tab;
+        herTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelectorAll('.her-content').forEach(c => c.classList.remove('active'));
+        document.getElementById('tab-' + tabName).classList.add('active');
+        // Reset visibility and re-animate
+        document.querySelectorAll('#tab-' + tabName + ' [data-her-index]').forEach(c => c.classList.remove('visible'));
+        setTimeout(() => animateHerCards(tabName), 50);
+      });
+    });
+
+    renderHerWorld();
+  </script>
+</body>
+</html>
